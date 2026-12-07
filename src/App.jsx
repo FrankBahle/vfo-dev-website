@@ -1,122 +1,102 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Header from './components/Header';
+import Hero from './components/Hero';
+
+const THEME = {
+  green: '#1b4d2e',
+  greenSoft: 'rgba(27, 77, 46, 0.08)',
+  black: '#111111',
+  muted: '#444444',
+  white: '#ffffff',
+  surface: '#f8faf8',
+  border: 'rgba(17, 17, 17, 0.12)',
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activePage, setActivePage] = useState('home');
+
+  const styles = {
+    page: {
+      minHeight: '100vh',
+      width: '100%',
+      backgroundColor: THEME.white,
+      color: THEME.black,
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    },
+    main: {
+      maxWidth: '980px',
+      margin: '0 auto',
+      padding: '48px 24px 72px',
+    },
+    sectionCard: {
+      backgroundColor: THEME.surface,
+      border: `1.5px solid ${THEME.border}`,
+      borderRadius: '24px',
+      padding: '36px',
+    },
+    heading: {
+      margin: '0 0 12px',
+      fontSize: '2rem',
+      color: THEME.black,
+    },
+    paragraph: {
+      margin: 0,
+      fontSize: '1.05rem',
+      lineHeight: 1.65,
+      color: THEME.muted,
+    },
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div style={styles.page}>
+      <Header activePage={activePage} onNavigate={setActivePage} />
 
-      <div className="ticks"></div>
+      {activePage === 'home' ? (
+        <Hero
+          onExploreServices={() => setActivePage('services')}
+          onContactClick={() => setActivePage('contact')}
+        />
+      ) : (
+        <main style={styles.main}>
+          {activePage === 'about' && (
+            <section id="about" style={styles.sectionCard}>
+              <h1 style={styles.heading}>About VFO_DEV</h1>
+              <p style={styles.paragraph}>
+                We build practical web applications, business tools, and digital systems.
+              </p>
+            </section>
+          )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          {activePage === 'services' && (
+            <section id="services" style={styles.sectionCard}>
+              <h1 style={styles.heading}>Services</h1>
+              <p style={styles.paragraph}>
+                Affordable web development systems, business workflows, and custom integrations.
+              </p>
+            </section>
+          )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          {activePage === 'vision' && (
+            <section id="vision" style={styles.sectionCard}>
+              <h1 style={styles.heading}>Vision</h1>
+              <p style={styles.paragraph}>
+                Reliable, accessible software systems engineered to scale with real teams.
+              </p>
+            </section>
+          )}
+
+          {activePage === 'contact' && (
+            <section id="contact" style={styles.sectionCard}>
+              <h1 style={styles.heading}>Contact</h1>
+              <p style={styles.paragraph}>
+                Reach out to discuss your website or system requirements.
+              </p>
+            </section>
+          )}
+        </main>
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
