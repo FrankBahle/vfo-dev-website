@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Contact from './components/Contact';
 
 const THEME = {
   green: '#1b4d2e',
@@ -85,14 +86,7 @@ function App() {
             </section>
           )}
 
-          {activePage === 'contact' && (
-            <section id="contact" style={styles.sectionCard}>
-              <h1 style={styles.heading}>Contact</h1>
-              <p style={styles.paragraph}>
-                Reach out to discuss your website or system requirements.
-              </p>
-            </section>
-          )}
+          {activePage === 'contact' && <Contact />}
         </main>
       )}
     </div>
