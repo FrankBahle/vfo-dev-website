@@ -9,9 +9,9 @@ import './Contact.css';
 
 const CONTACT_DETAILS = {
     email: 'vfo.dev.org@gmail.com',
-    primaryPhone: '',
-    alternativePhone: '',
-    whatsapp: '',
+    primaryPhone: '+27612960207',
+    alternativePhone: '+27826340297',
+    whatsapp: '+27612960207',
 };
 
 // ==========================================
