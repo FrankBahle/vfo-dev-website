@@ -30,10 +30,10 @@ function Header({ activePage = 'home', onNavigate }) {
   }, []);
 
   const navItems = [
-    { id: 'home', label: 'Homepage', href: '#home' },
+    { id: 'home', label: 'Home', href: '#home' },
     { id: 'about', label: 'About', href: '#about' },
     { id: 'services', label: 'Services', href: '#services' },
-    { id: 'vision', label: 'Vision', href: '#vision' },
+    { id: 'vision', label: 'Our Vision', href: '#vision' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ];
 

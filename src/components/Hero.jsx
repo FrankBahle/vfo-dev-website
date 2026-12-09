@@ -1,31 +1,39 @@
 import { useEffect, useState } from 'react';
 
-const VIDEO_SOURCES = [
-  'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-screen-close-up-1728-large.mp4',
-  'https://assets.mixkit.co/videos/preview/mixkit-man-working-on-his-laptop-308-large.mp4',
+const HERO_SLIDES = [
+  '/hero1.mp4',
+  '/hero2.mp4',
 ];
 
+const SLIDE_INTERVAL_MS = 7000;
 const EYEBROW_TEXT = 'Freelance Software Development & Digital Systems';
 
 const HERO_THEME = {
   green: '#1b4d2e',
-  greenBlur: 'rgba(27, 77, 46, 0.56)',
-  greenSoft: 'rgba(27, 77, 46, 0.34)',
+  greenBlur: 'rgba(27, 77, 46, 0.32)',
+  greenSoft: 'rgba(27, 77, 46, 0.16)',
   black: '#111111',
   white: '#ffffff',
-  softWhite: 'rgba(255, 255, 255, 0.9)',
+  softWhite: 'rgba(255, 255, 255, 0.92)',
 };
 
 function Hero({
-  videoSrc,
   onExploreServices,
   onContactClick,
 }) {
-  const sources = videoSrc ? [videoSrc, ...VIDEO_SOURCES] : VIDEO_SOURCES;
+  const [activeSlide, setActiveSlide] = useState(0);
   const [typedEyebrow, setTypedEyebrow] = useState('');
   const [charIndex, setCharIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
   const [showCursor, setShowCursor] = useState(true);
+
+  useEffect(() => {
+    const slideTimer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+
+    return () => clearInterval(slideTimer);
+  }, []);
 
   useEffect(() => {
     const delay =
@@ -83,14 +91,16 @@ function Hero({
       backgroundColor: HERO_THEME.green,
       boxSizing: 'border-box',
     },
-    video: {
+    slideVideo: {
       position: 'absolute',
       inset: 0,
       width: '100%',
       height: '100%',
       objectFit: 'cover',
       zIndex: 0,
-      filter: 'brightness(0.75) contrast(1.08)',
+      filter: 'brightness(0.86) contrast(1.05)',
+      transition: 'opacity 0.9s ease',
+      pointerEvents: 'none',
     },
     partialGreenBlur: {
       position: 'absolute',
@@ -98,11 +108,11 @@ function Hero({
       zIndex: 1,
       pointerEvents: 'none',
       background: `
-        radial-gradient(circle at 20% 25%, ${HERO_THEME.greenBlur} 0%, ${HERO_THEME.greenSoft} 45%, rgba(17, 17, 17, 0.72) 100%),
-        linear-gradient(135deg, rgba(27, 77, 46, 0.65) 0%, rgba(27, 77, 46, 0.22) 55%, rgba(17, 17, 17, 0.78) 100%)
+        radial-gradient(circle at 20% 25%, ${HERO_THEME.greenBlur} 0%, ${HERO_THEME.greenSoft} 45%, rgba(17, 17, 17, 0.52) 100%),
+        linear-gradient(135deg, rgba(27, 77, 46, 0.36) 0%, rgba(27, 77, 46, 0.12) 55%, rgba(17, 17, 17, 0.56) 100%)
       `,
-      backdropFilter: 'blur(8px)',
-      WebkitBackdropFilter: 'blur(8px)',
+      backdropFilter: 'blur(3px)',
+      WebkitBackdropFilter: 'blur(3px)',
     },
     content: {
       position: 'relative',
@@ -135,7 +145,7 @@ function Hero({
       lineHeight: 0.98,
       letterSpacing: '-0.03em',
       color: HERO_THEME.white,
-      textShadow: '0 10px 30px rgba(0, 0, 0, 0.4)',
+      textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
     },
     subtitle: {
       margin: '0 0 30px',
@@ -175,18 +185,22 @@ function Hero({
 
   return (
     <section id="home" style={styles.heroSection} aria-label="VFO_DEV Hero">
-      <video
-        style={styles.video}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-      >
-        {sources.map((src) => (
-          <source key={src} src={src} type="video/mp4" />
-        ))}
-      </video>
+      {HERO_SLIDES.map((src, index) => (
+        <video
+          key={src}
+          src={src}
+          style={{
+            ...styles.slideVideo,
+            opacity: activeSlide === index ? 1 : 0,
+            zIndex: activeSlide === index ? 0 : -1,
+          }}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+        />
+      ))}
 
       <div style={styles.partialGreenBlur} />
 
