@@ -1,3 +1,6 @@
+
+import { CONTACT_DETAILS } from '../config/contactDetails';
+
 const FOOTER_THEME = {
   green: '#1b4d2e',
   black: '#111111',
@@ -149,6 +152,7 @@ function Footer({ onNavigate }) {
     if (onNavigate) {
       onNavigate(page);
     }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -156,7 +160,9 @@ function Footer({ onNavigate }) {
     <footer style={styles.footer} aria-label="VFO_DEV Footer">
       <div style={styles.container}>
         <div style={styles.topGrid}>
+
           {/* Brand & Vision Column */}
+
           <div style={styles.brandCol}>
             <div style={styles.brandRow}>
               <div style={styles.logoWrapper}>
@@ -166,6 +172,7 @@ function Footer({ onNavigate }) {
                   style={styles.logo}
                 />
               </div>
+
               <h2 style={styles.brandName}>VFO_DEV</h2>
             </div>
 
@@ -175,15 +182,19 @@ function Footer({ onNavigate }) {
 
             <div style={styles.visionBox}>
               <p style={styles.visionText}>
-                <strong style={{ color: FOOTER_THEME.white }}>Vision:</strong>{' '}
+                <strong style={{ color: FOOTER_THEME.white }}>
+                  Vision:
+                </strong>{' '}
                 Reliable, modern digital systems accessible to every team.
               </p>
             </div>
           </div>
 
           {/* Navigation Column */}
+
           <div>
             <h3 style={styles.colTitle}>Navigation</h3>
+
             <ul style={styles.navList}>
               {NAV_LINKS.map((item) => (
                 <li key={item.id}>
@@ -200,32 +211,64 @@ function Footer({ onNavigate }) {
           </div>
 
           {/* Contact Column */}
+
           <div>
             <h3 style={styles.colTitle}>Get in Touch</h3>
+
             <div style={styles.contactList}>
+
               <a
-                href="mailto:vfo.dev.org@gmail.com"
+                href={`mailto:${CONTACT_DETAILS.email}`}
                 style={styles.contactLink}
               >
-                vfo.dev.org@gmail.com
+                {CONTACT_DETAILS.email}
               </a>
-              <a href="tel:0724201824" style={styles.contactLink}>
-                072 420 1824
-              </a>
+
               <a
-                href="mailto:frankbahle1@gmail.com"
+                href={`tel:${CONTACT_DETAILS.primaryPhone}`}
                 style={styles.contactLink}
               >
-                frankbahle1@gmail.com
+                {CONTACT_DETAILS.primaryPhone}
               </a>
+
+              <a
+                href={`tel:${CONTACT_DETAILS.alternativePhone}`}
+                style={styles.contactLink}
+              >
+                {CONTACT_DETAILS.alternativePhone}
+              </a>
+
+              <a
+                href={`https://wa.me/${CONTACT_DETAILS.whatsapp.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={styles.contactLink}
+              >
+                Chat on WhatsApp
+              </a>
+
             </div>
           </div>
+
         </div>
 
         <div style={styles.bottomBar}>
           <span>&copy; {currentYear} VFO_DEV. All rights reserved.</span>
+          <button
+            type="button"
+            style={{
+              ...styles.navBtn,
+              fontSize: '0.8rem',
+              textDecoration: 'underline',
+            }}
+            onClick={() => handleNavClick('privacy')}
+          >
+            Privacy Policy
+          </button>
+
           <span>Freelance Engineering &amp; Digital Systems</span>
         </div>
+
       </div>
     </footer>
   );

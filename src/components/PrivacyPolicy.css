@@ -1,0 +1,396 @@
+
+/* =========================================
+   VFO_DEV - PRIVACY POLICY
+   ========================================= */
+
+.privacy-page {
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+    font-family: var(--sans);
+}
+
+
+/* =========================================
+   PRIVACY HERO
+   ========================================= */
+
+.privacy-page .privacy-hero {
+    position: relative;
+    width: 100%;
+    min-height: 42vh;
+
+    margin-top: -110px;
+    padding: 142px 24px 56px;
+
+    background: linear-gradient(
+        135deg,
+        #1b4d2e 0%,
+        #12291b 55%,
+        #111111 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.privacy-page .privacy-hero-content {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.privacy-page .privacy-hero-text {
+    flex: 1 1 540px;
+    min-width: 0;
+}
+
+.privacy-page .privacy-eyebrow {
+    display: inline-block;
+    color: #c5dfcd;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    margin-bottom: 12px;
+}
+
+.privacy-page .privacy-hero h1 {
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+}
+
+.privacy-page .privacy-hero p {
+    max-width: 680px;
+    color: rgba(255,255,255,0.9);
+    font-size: 1.04rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.privacy-page .privacy-hero-graphic {
+    width: 120px;
+    height: 120px;
+
+    background: rgba(17,17,17,0.35);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.privacy-page .privacy-hero-graphic svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================
+   POLICY BODY
+   ========================================= */
+
+.privacy-page .privacy-body {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+    box-sizing: border-box;
+}
+
+.privacy-page .privacy-updated {
+    color: #666666;
+    font-size: 0.82rem;
+    margin: 0 0 24px;
+}
+
+
+/* =========================================
+   TABLE OF CONTENTS
+   ========================================= */
+
+.privacy-page .privacy-contents {
+    background: #f8faf8;
+    border: 1.5px solid rgba(17,17,17,0.12);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 40px;
+}
+
+.privacy-page .privacy-contents h2 {
+    color: #1b4d2e;
+    font-size: 1.3rem;
+    margin: 0 0 18px;
+}
+
+.privacy-page .privacy-contents ol {
+    padding-left: 24px;
+    margin: 0;
+    columns: 2;
+    column-gap: 32px;
+}
+
+.privacy-page .privacy-contents li {
+    color: #1b4d2e;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    break-inside: avoid;
+}
+
+
+/* =========================================
+   POLICY SECTIONS
+   ========================================= */
+
+.privacy-page .privacy-section {
+    padding-bottom: 28px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(17,17,17,0.12);
+    scroll-margin-top: 125px;
+}
+
+.privacy-page .privacy-section h2 {
+    color: #1b4d2e;
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 18px;
+}
+
+.privacy-page .privacy-section h3 {
+    color: #1b4d2e;
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin: 24px 0 12px;
+}
+
+.privacy-page .privacy-section p,
+.privacy-page .privacy-section li {
+    color: #444444;
+    font-size: 0.95rem;
+    line-height: 1.85;
+}
+
+.privacy-page .privacy-section p {
+    margin: 0 0 16px;
+}
+
+.privacy-page .privacy-section ul {
+    margin: 16px 0 24px;
+    padding-left: 24px;
+}
+
+.privacy-page .privacy-section li {
+    margin-bottom: 8px;
+}
+
+.privacy-page a {
+    color: #1b4d2e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.privacy-page a:hover {
+    color: #123820;
+}
+
+.privacy-page a:focus-visible,
+.privacy-page button:focus-visible {
+    outline: 3px solid #82b795;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   INFORMATION NOTICE
+   ========================================= */
+
+.privacy-page .privacy-notice {
+    background: rgba(27,77,46,0.08);
+    border-left: 4px solid #1b4d2e;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 24px 0;
+}
+
+.privacy-page .privacy-notice strong {
+    display: block;
+    color: #1b4d2e;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.privacy-page .privacy-notice p {
+    margin: 0;
+    font-size: 0.88rem;
+}
+
+
+/* =========================================
+   PRIVACY CONTACT CARD
+   ========================================= */
+
+.privacy-page .privacy-contact-card {
+    background: #f8faf8;
+    border: 1.5px solid rgba(17,17,17,0.12);
+    border-radius: 20px;
+    padding: 24px;
+    margin: 24px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.privacy-page .privacy-contact-card h3 {
+    margin: 0;
+}
+
+.privacy-page .privacy-contact-card p {
+    margin: 0;
+}
+
+
+/* =========================================
+   CLOSING MESSAGE
+   ========================================= */
+
+.privacy-page .privacy-closing {
+    background: #1b4d2e;
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 36px 24px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.privacy-page .privacy-closing h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin: 0 0 14px;
+}
+
+.privacy-page .privacy-closing p {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0 auto 24px;
+}
+
+.privacy-page .privacy-contact-button {
+    background: #ffffff;
+    color: #1b4d2e;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    padding: 13px 24px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.privacy-page .privacy-contact-button:hover {
+    background: #e3eee5;
+    transform: translateY(-2px);
+}
+
+.privacy-page .privacy-slogan {
+    color: #1b4d2e;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    margin: 36px 0 0;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .privacy-page .privacy-hero {
+        padding: 132px 24px 40px;
+    }
+
+    .privacy-page .privacy-hero-text {
+        flex-basis: 100%;
+    }
+
+    .privacy-page .privacy-hero-graphic {
+        width: 96px;
+        height: 96px;
+    }
+
+    .privacy-page .privacy-body {
+        padding: 36px 20px 52px;
+    }
+
+    .privacy-page .privacy-contents {
+        padding: 24px;
+    }
+
+    .privacy-page .privacy-contents ol {
+        columns: 1;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .privacy-page .privacy-hero {
+        padding: 125px 18px 32px;
+    }
+
+    .privacy-page .privacy-body {
+        padding: 28px 16px 40px;
+    }
+
+    .privacy-page .privacy-hero-graphic {
+        width: 84px;
+        height: 84px;
+    }
+
+    .privacy-page .privacy-contents,
+    .privacy-page .privacy-contact-card {
+        padding: 18px;
+    }
+
+    .privacy-page .privacy-closing {
+        padding: 28px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .privacy-page .privacy-contact-button {
+        transition: none;
+    }
+
+    .privacy-page .privacy-contact-button:hover {
+        transform: none;
+    }
+}

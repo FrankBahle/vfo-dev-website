@@ -1,18 +1,11 @@
 
 import { useState, useRef } from 'react';
 import { submitEnquiry } from '../services/enquiryService';
+import { CONTACT_DETAILS } from '../config/contactDetails';
+import PrivacyPolicy from './PrivacyPolicy';
 import './Contact.css';
 
-// ==========================================
-// BUSINESS CONTACT INFORMATION
-// ==========================================
-
-const CONTACT_DETAILS = {
-    email: 'Avfo.dev.org@gmail.com',
-    primaryPhone: '+27612960207',
-    alternativePhone: '+27826340297',
-    whatsapp: '+27612960207',
-};
+const CONTACT_HERO_VIDEO = '/hero3.mp4';
 
 // ==========================================
 // SERVICES - PROVISIONAL
@@ -102,6 +95,23 @@ function Contact() {
 
     const formRef = useRef(null);
     const submittingRef = useRef(false);
+    const privacyDialogRef = useRef(null);
+
+    // ======================================
+    // PRIVACY POLICY MODAL
+    // ======================================
+
+    const openPrivacyPolicy = () => {
+        const dialog = privacyDialogRef.current;
+
+        if (dialog && !dialog.open) {
+            dialog.showModal();
+        }
+    };
+
+    const closePrivacyPolicy = () => {
+        privacyDialogRef.current?.close();
+    };
 
     // ======================================
     // UPDATE FORM INFORMATION
@@ -320,19 +330,106 @@ function Contact() {
 
             <div className="contact-hero">
 
-                <span className="contact-eyebrow">
-                    LET'S CONNECT
-                </span>
+                <video
+                    className="contact-hero-video"
+                    src={CONTACT_HERO_VIDEO}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                />
 
-                <h1>
-                    Great ideas start with a conversation.
-                </h1>
+                <div
+                    className="contact-hero-overlay"
+                    aria-hidden="true"
+                />
 
-                <p>
-                    Whether you already have a vision or you're
-                    still exploring possibilities, we're here
-                    to help bring your ideas to life.
-                </p>
+                <div className="contact-hero-content">
+
+                    <div className="contact-hero-text">
+
+                        <span className="contact-eyebrow">
+                            LET'S CONNECT
+                        </span>
+
+                        <h1>
+                            Great ideas start with a conversation.
+                        </h1>
+
+                        <p>
+                            Whether you already have a vision or you're
+                            still exploring possibilities, we're here
+                            to help bring your ideas to life.
+                        </p>
+
+                    </div>
+
+                    <div
+                        className="contact-hero-graphic"
+                        aria-hidden="true"
+                    >
+                        <svg
+                            width="120"
+                            height="120"
+                            viewBox="0 0 120 120"
+                            fill="none"
+                        >
+                            <circle
+                                cx="60"
+                                cy="60"
+                                r="45"
+                                stroke="rgba(255,255,255,0.35)"
+                                strokeWidth="1.5"
+                                strokeDasharray="4 5"
+                                className="contact-graphic-orbit"
+                            />
+
+                            <path
+                                d="M30 34 H78 Q86 34 86 42 V66
+                                   Q86 74 78 74 H50 L34 86
+                                   V74 H30 Q22 74 22 66 V42
+                                   Q22 34 30 34 Z"
+                                fill="rgba(27,77,46,0.45)"
+                                stroke="white"
+                                strokeWidth="2"
+                                strokeLinejoin="round"
+                            />
+
+                            <circle
+                                cx="40"
+                                cy="54"
+                                r="3"
+                                fill="white"
+                            />
+
+                            <circle
+                                cx="54"
+                                cy="54"
+                                r="3"
+                                fill="white"
+                            />
+
+                            <circle
+                                cx="68"
+                                cy="54"
+                                r="3"
+                                fill="white"
+                            />
+
+                            <circle
+                                cx="87"
+                                cy="87"
+                                r="5"
+                                fill="white"
+                                className="contact-graphic-pulse"
+                            />
+
+                        </svg>
+                    </div>
+
+                </div>
 
             </div>
 
@@ -368,11 +465,15 @@ function Contact() {
                             <h3>Primary contact</h3>
 
                             {CONTACT_DETAILS.primaryPhone ? (
+
                                 <a href={`tel:${CONTACT_DETAILS.primaryPhone}`}>
                                     {CONTACT_DETAILS.primaryPhone}
                                 </a>
+
                             ) : (
+
                                 <p>Number to be added</p>
+
                             )}
 
                         </div>
@@ -382,11 +483,15 @@ function Contact() {
                             <h3>Alternative contact</h3>
 
                             {CONTACT_DETAILS.alternativePhone ? (
+
                                 <a href={`tel:${CONTACT_DETAILS.alternativePhone}`}>
                                     {CONTACT_DETAILS.alternativePhone}
                                 </a>
+
                             ) : (
+
                                 <p>Number to be added</p>
+
                             )}
 
                         </div>
@@ -396,6 +501,7 @@ function Contact() {
                             <h3>WhatsApp Business</h3>
 
                             {CONTACT_DETAILS.whatsapp ? (
+
                                 <a
                                     href={`https://wa.me/${CONTACT_DETAILS.whatsapp.replace(/\D/g, '')}`}
                                     target="_blank"
@@ -403,8 +509,11 @@ function Contact() {
                                 >
                                     Chat with us
                                 </a>
+
                             ) : (
+
                                 <p>Number to be added</p>
+
                             )}
 
                         </div>
@@ -505,6 +614,36 @@ function Contact() {
                                 Your idea is just the beginning.
                                 The possibilities are endless.
                             </p>
+
+                            {/* Privacy notice before data collection */}
+
+                            <div className="contact-privacy">
+
+                                <strong>Your privacy matters.</strong>
+
+                                <p>
+                                    We use the information you provide
+                                    to review your project requirements
+                                    and communicate with you about your
+                                    enquiry.
+                                </p>
+
+                                <p>
+                                    Your enquiry is transmitted through
+                                    our email service provider. Please
+                                    read our{' '}
+                                    <button
+                                        type="button"
+                                        className="contact-privacy-link"
+                                        onClick={openPrivacyPolicy}
+                                    >
+                                        Privacy Policy
+                                    </button>
+                                    {' '}for more information about how
+                                    we handle your personal information.
+                                </p>
+
+                            </div>
 
                             <form onSubmit={handleNext}>
 
@@ -975,7 +1114,9 @@ function Contact() {
 
                             </div>
 
-                            {/* Information handling notice */}
+                            {/* ==================================
+                                INFORMATION HANDLING NOTICE
+                                ================================== */}
 
                             <div className="contact-privacy">
 
@@ -997,6 +1138,19 @@ function Contact() {
                                     Please do not include passwords,
                                     payment details or other sensitive
                                     information.
+                                </p>
+
+                                <p>
+                                    For more information about how we handle
+                                    and protect your personal information,
+                                    please read our{' '}
+                                    <button
+                                        type="button"
+                                        className="contact-privacy-link"
+                                        onClick={openPrivacyPolicy}
+                                    >
+                                        Privacy Policy
+                                    </button>.
                                 </p>
 
                             </div>
@@ -1157,9 +1311,62 @@ function Contact() {
 
             </div>
 
+            {/* ==================================
+                CLOSING BRAND MESSAGE
+                ================================== */}
+
             <p className="contact-slogan">
                 You envision it. We bring it to life.
             </p>
+
+            {/* ==================================
+                PRIVACY POLICY MODAL
+                ================================== */}
+
+            <dialog
+                ref={privacyDialogRef}
+                className="contact-privacy-dialog"
+                aria-label="VFO_DEV Privacy Policy"
+            >
+
+                <div className="contact-privacy-dialog-header">
+
+                    <strong>VFO_DEV Privacy Policy</strong>
+
+                    <button
+                        type="button"
+                        className="contact-privacy-close"
+                        onClick={closePrivacyPolicy}
+                        aria-label="Close Privacy Policy"
+                        autoFocus
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+                <div className="contact-privacy-dialog-body">
+
+                    <PrivacyPolicy
+                        onContactClick={closePrivacyPolicy}
+                        embedded
+                    />
+
+                </div>
+
+                <div className="contact-privacy-dialog-footer">
+
+                    <button
+                        type="button"
+                        className="contact-button"
+                        onClick={closePrivacyPolicy}
+                    >
+                        Return to My Enquiry
+                    </button>
+
+                </div>
+
+            </dialog>
 
         </section>
 

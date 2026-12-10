@@ -1,9 +1,11 @@
+
 import { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Vision from './components/Vision';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import PrivacyPolicy from './components/PrivacyPolicy';
 
 const THEME = {
   green: '#1b4d2e',
@@ -57,7 +59,10 @@ function App() {
 
   return (
     <div style={styles.page}>
-      <Header activePage={activePage} onNavigate={setActivePage} />
+      <Header
+        activePage={activePage}
+        onNavigate={setActivePage}
+      />
 
       <div style={styles.contentWrap}>
         {activePage === 'home' ? (
@@ -70,13 +75,25 @@ function App() {
             onContactClick={() => setActivePage('contact')}
             onExploreServices={() => setActivePage('services')}
           />
+        ) : activePage === 'contact' ? (
+          <Contact
+            onPrivacyClick={() => setActivePage('privacy')}
+          />
+        ) : activePage === 'privacy' ? (
+          <PrivacyPolicy
+            onContactClick={() => {
+              setActivePage('contact');
+              window.scrollTo(0, 0);
+            }}
+          />
         ) : (
           <main style={styles.main}>
             {activePage === 'about' && (
               <section id="about" style={styles.sectionCard}>
                 <h1 style={styles.heading}>About VFO_DEV</h1>
                 <p style={styles.paragraph}>
-                  We build practical web applications, business tools, and digital systems.
+                  We build practical web applications,
+                  business tools, and digital systems.
                 </p>
               </section>
             )}
@@ -85,12 +102,11 @@ function App() {
               <section id="services" style={styles.sectionCard}>
                 <h1 style={styles.heading}>Services</h1>
                 <p style={styles.paragraph}>
-                  Affordable web development systems, business workflows, and custom integrations.
+                  Affordable web development systems,
+                  business workflows, and custom integrations.
                 </p>
               </section>
             )}
-
-            {activePage === 'contact' && <Contact />}
           </main>
         )}
       </div>
