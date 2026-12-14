@@ -6,6 +6,8 @@ import Vision from './components/Vision';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PrivacyPolicy from './components/PrivacyPolicy';
+import Services from './components/Services';
+import About from './components/About';
 
 const THEME = {
   green: '#1b4d2e',
@@ -86,28 +88,30 @@ function App() {
               window.scrollTo(0, 0);
             }}
           />
+        ) : activePage === 'services' ? (
+          <Services
+            onContactClick={() => {
+              setActivePage('contact');
+              window.scrollTo(0, 0);
+            }}
+          />
+        ) : activePage === 'about' ? (
+          <About
+            onExploreServices={() => {
+              setActivePage('services');
+              window.scrollTo(0, 0);
+            }}
+            onDiscoverVision={() => {
+              setActivePage('vision');
+              window.scrollTo(0, 0);
+            }}
+            onContactClick={() => {
+              setActivePage('contact');
+              window.scrollTo(0, 0);
+            }}
+          />
         ) : (
-          <main style={styles.main}>
-            {activePage === 'about' && (
-              <section id="about" style={styles.sectionCard}>
-                <h1 style={styles.heading}>About VFO_DEV</h1>
-                <p style={styles.paragraph}>
-                  We build practical web applications,
-                  business tools, and digital systems.
-                </p>
-              </section>
-            )}
-
-            {activePage === 'services' && (
-              <section id="services" style={styles.sectionCard}>
-                <h1 style={styles.heading}>Services</h1>
-                <p style={styles.paragraph}>
-                  Affordable web development systems,
-                  business workflows, and custom integrations.
-                </p>
-              </section>
-            )}
-          </main>
+          <main style={styles.main} />
         )}
       </div>
 
