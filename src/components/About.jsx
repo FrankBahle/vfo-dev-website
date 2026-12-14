@@ -53,7 +53,8 @@ const FOUNDERS = [
   {
     name: 'Frank Bahle',
     title: 'Co-founder · Software Development & Engineering',
-    image: '/team/frank-bahle.jpg',
+    image: '/team/frankbahle.jpeg',
+    imagePosition: '50% 32%',
     linkedIn: 'https://www.linkedin.com/in/frank-bahle-17680137a/',
   },
   {
