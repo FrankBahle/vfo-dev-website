@@ -4,39 +4,21 @@ import './Services.css';
 const SERVICE_ITEMS = [
   {
     icon: 'website',
-    title: 'Website Development',
+    title: 'Web Development',
     description:
       'Professional, responsive websites designed to establish your digital presence and connect your business with customers.',
   },
   {
-    icon: 'mobile',
-    title: 'Mobile App Development',
+    icon: 'support',
+    title: 'Upgrades to Web Page Systems or Web Systems',
     description:
-      'Innovative mobile applications tailored to your business objectives and customer needs.',
-  },
-  {
-    icon: 'commerce',
-    title: 'E-commerce Solutions',
-    description:
-      'Secure and user-friendly online stores that help businesses sell products and reach new markets.',
-  },
-  {
-    icon: 'software',
-    title: 'Custom Software Development',
-    description:
-      'Tailored software solutions designed to address your unique business requirements, improve workflows and support operational efficiency.',
+      'Ongoing updates, feature upgrades, bug fixes, and improvements across your existing web page systems or web systems.',
   },
   {
     icon: 'deployment',
-    title: 'Deployment & Hosting',
+    title: 'Hosting and Deployment',
     description:
       'Reliable deployment and infrastructure solutions that keep your digital products accessible.',
-  },
-  {
-    icon: 'support',
-    title: 'Maintenance & Support',
-    description:
-      'Ongoing technical support, updates and improvements to keep your digital systems operating effectively.',
   },
 ];
 
@@ -91,37 +73,31 @@ const PACKAGES = [
 
 const PROCESS_STEPS = [
   {
-    number: '01',
     title: 'Discovery',
     description:
       'We listen to your ideas and understand your business requirements.',
   },
   {
-    number: '02',
     title: 'Research & Strategy',
     description:
       'We evaluate your needs and identify the most suitable digital solution.',
   },
   {
-    number: '03',
     title: 'Design',
     description:
       'We translate your vision into a visual and functional blueprint.',
   },
   {
-    number: '04',
     title: 'Development',
     description:
       'Our developers bring your approved concept to life.',
   },
   {
-    number: '05',
     title: 'Testing & Deployment',
     description:
       'We test your solution and prepare it for launch.',
   },
   {
-    number: '06',
     title: 'Support & Growth',
     description:
       'We provide agreed ongoing support as your business evolves.',
@@ -133,26 +109,6 @@ const ICON_PATHS = {
     <>
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <path d="M3 9h18M8 4v5m8-5v5M7 13h3m4 0h3m-10 3h3m4 0h3" />
-    </>
-  ),
-  mobile: (
-    <>
-      <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-      <path d="M10 5h4m-3 13h2" />
-    </>
-  ),
-  commerce: (
-    <>
-      <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6" />
-      <circle cx="10" cy="20" r="1" />
-      <circle cx="18" cy="20" r="1" />
-      <path d="M10 11h7m-3.5-3.5V14" />
-    </>
-  ),
-  software: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="m9 10-2 2 2 2m6-4 2 2-2 2m-2-5-2 6" />
     </>
   ),
   deployment: (
@@ -211,9 +167,20 @@ function Services({ onContactClick }) {
     });
   };
 
+  const heroStyle = {
+    minHeight: '42vh',
+    marginTop: '-110px',
+    paddingTop: '126px',
+    paddingBottom: '40px',
+  };
+
   return (
     <div className="services-page">
-      <section className="services-hero" aria-labelledby="services-hero-title">
+      <section
+        className="services-hero"
+        style={heroStyle}
+        aria-labelledby="services-hero-title"
+      >
         <video
           className="services-hero-video"
           src="/hero1.mp4"
@@ -275,14 +242,11 @@ function Services({ onContactClick }) {
             </p>
           </div>
           <div className="services-grid">
-            {SERVICE_ITEMS.map((service, index) => (
+            {SERVICE_ITEMS.map((service) => (
               <article className="service-card" key={service.title}>
                 <div className="service-card-topline">
                   <span className="service-card-icon">
                     <ServiceIcon name={service.icon} />
-                  </span>
-                  <span className="service-card-number">
-                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
                 <h3>{service.title}</h3>
@@ -384,9 +348,12 @@ function Services({ onContactClick }) {
           </div>
           <ol className="process-grid">
             {PROCESS_STEPS.map((step) => (
-              <li className="process-step" key={step.number}>
-                <span className="process-number">{step.number}</span>
-                <span className="process-connector" aria-hidden="true" />
+              <li className="process-step" key={step.title}>
+                <span
+                  className="process-connector"
+                  style={{ display: 'none' }}
+                  aria-hidden="true"
+                />
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </li>

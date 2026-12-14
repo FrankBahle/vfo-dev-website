@@ -214,9 +214,42 @@ function About({
     });
   };
 
+  const heroStyle = {
+    minHeight: '42vh',
+    marginTop: '-110px',
+    paddingTop: '126px',
+    paddingBottom: '40px',
+  };
+
+  const whyLayoutStyle = {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gap: '32px',
+    alignItems: 'start',
+  };
+
+  const differentiatorsListStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%',
+    minWidth: 0,
+  };
+
+  const differentiatorItemStyle = {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '16px',
+    whiteSpace: 'nowrap',
+  };
+
   return (
     <div className="about-page">
-      <section className="about-hero" aria-labelledby="about-hero-title">
+      <section
+        className="about-hero"
+        style={heroStyle}
+        aria-labelledby="about-hero-title"
+      >
         <video
           className="about-hero-video"
           src="/hero1.mp4"
@@ -347,14 +380,11 @@ function About({
             </h2>
           </div>
           <div className="about-values-grid">
-            {CORE_VALUES.map((value, index) => (
+            {CORE_VALUES.map((value) => (
               <article className="about-value-card" key={value.title}>
                 <div className="about-value-card-top">
                   <span className="about-value-icon-wrap">
                     <ValueIcon name={value.icon} />
-                  </span>
-                  <span className="about-value-number">
-                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
                 <h3>{value.title}</h3>
@@ -366,7 +396,7 @@ function About({
       </section>
 
       <section className="about-why" aria-labelledby="about-why-title">
-        <div className="about-container about-why-layout">
+        <div className="about-container about-why-layout" style={whyLayoutStyle}>
           <div className="about-why-intro">
             <span className="about-kicker">WHY CHOOSE VFO_DEV?</span>
             <h2 id="about-why-title">More Than Just Code.</h2>
@@ -375,12 +405,9 @@ function About({
               care to every stage of creating a digital solution.
             </p>
           </div>
-          <ul className="about-differentiators">
-            {DIFFERENTIATORS.map((item, index) => (
-              <li key={item}>
-                <span className="about-differentiator-number">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+          <ul className="about-differentiators" style={differentiatorsListStyle}>
+            {DIFFERENTIATORS.map((item) => (
+              <li key={item} style={differentiatorItemStyle}>
                 <span>{item}</span>
                 <svg
                   viewBox="0 0 24 24"
