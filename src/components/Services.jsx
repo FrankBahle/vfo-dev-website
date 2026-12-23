@@ -183,7 +183,8 @@ function Services({ onContactClick }) {
       >
         <video
           className="services-hero-video"
-          src="/hero1.mp4"
+          src="/hero1-optimized.mp4"
+          poster="/hero1-poster.webp"
           autoPlay={!reduceMotion}
           loop
           muted
