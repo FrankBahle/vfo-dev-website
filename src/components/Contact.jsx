@@ -5,7 +5,7 @@ import { CONTACT_DETAILS } from '../config/contactDetails';
 import PrivacyPolicy from './PrivacyPolicy';
 import './Contact.css';
 
-const CONTACT_HERO_VIDEO = '/hero3.mp4';
+const CONTACT_HERO_VIDEO = '/hero1-optimized.mp4';
 
 // ==========================================
 // SERVICES - PROVISIONAL
@@ -333,6 +333,7 @@ function Contact() {
                 <video
                     className="contact-hero-video"
                     src={CONTACT_HERO_VIDEO}
+                    poster="/hero1-poster.webp"
                     autoPlay
                     loop
                     muted

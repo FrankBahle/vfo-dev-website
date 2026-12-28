@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -19,8 +18,32 @@ const THEME = {
   border: 'rgba(17, 17, 17, 0.12)',
 };
 
+const STORAGE_KEY = 'vfo_dev_active_page';
+const VALID_PAGES = ['home', 'about', 'services', 'vision', 'contact', 'privacy'];
+
 function App() {
-  const [activePage, setActivePage] = useState('home');
+  const [activePage, setActivePage] = useState(() => {
+    if (typeof window === 'undefined') return 'home';
+    try {
+      const saved = window.sessionStorage.getItem(STORAGE_KEY);
+      return VALID_PAGES.includes(saved) ? saved : 'home';
+    } catch {
+      return 'home';
+    }
+  });
+
+  const handleNavigate = (page, scrollToTop = false) => {
+    const nextPage = VALID_PAGES.includes(page) ? page : 'home';
+    setActivePage(nextPage);
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, nextPage);
+    } catch {
+      // Ignore storage quota/privacy mode errors
+    }
+    if (scrollToTop) {
+      window.scrollTo(0, 0);
+    }
+  };
 
   const styles = {
     page: {
@@ -63,59 +86,44 @@ function App() {
     <div style={styles.page}>
       <Header
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={(page) => handleNavigate(page)}
       />
 
       <div style={styles.contentWrap}>
         {activePage === 'home' ? (
           <Hero
-            onExploreServices={() => setActivePage('services')}
-            onContactClick={() => setActivePage('contact')}
+            onExploreServices={() => handleNavigate('services')}
+            onContactClick={() => handleNavigate('contact')}
           />
         ) : activePage === 'vision' ? (
           <Vision
-            onContactClick={() => setActivePage('contact')}
-            onExploreServices={() => setActivePage('services')}
+            onContactClick={() => handleNavigate('contact')}
+            onExploreServices={() => handleNavigate('services')}
           />
         ) : activePage === 'contact' ? (
           <Contact
-            onPrivacyClick={() => setActivePage('privacy')}
+            onPrivacyClick={() => handleNavigate('privacy')}
           />
         ) : activePage === 'privacy' ? (
           <PrivacyPolicy
-            onContactClick={() => {
-              setActivePage('contact');
-              window.scrollTo(0, 0);
-            }}
+            onContactClick={() => handleNavigate('contact', true)}
           />
         ) : activePage === 'services' ? (
           <Services
-            onContactClick={() => {
-              setActivePage('contact');
-              window.scrollTo(0, 0);
-            }}
+            onContactClick={() => handleNavigate('contact', true)}
           />
         ) : activePage === 'about' ? (
           <About
-            onExploreServices={() => {
-              setActivePage('services');
-              window.scrollTo(0, 0);
-            }}
-            onDiscoverVision={() => {
-              setActivePage('vision');
-              window.scrollTo(0, 0);
-            }}
-            onContactClick={() => {
-              setActivePage('contact');
-              window.scrollTo(0, 0);
-            }}
+            onExploreServices={() => handleNavigate('services', true)}
+            onDiscoverVision={() => handleNavigate('vision', true)}
+            onContactClick={() => handleNavigate('contact', true)}
           />
         ) : (
           <main style={styles.main} />
         )}
       </div>
 
-      <Footer onNavigate={(page) => setActivePage(page)} />
+      <Footer onNavigate={(page) => handleNavigate(page)} />
     </div>
   );
 }

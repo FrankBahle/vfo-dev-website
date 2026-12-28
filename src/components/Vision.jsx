@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const HERO3_VIDEO = '/hero3.mp4';
+const HERO3_VIDEO = '/hero1-optimized.mp4';
 
 const VISION_THEME = {
   green: '#1b4d2e',
@@ -314,6 +314,7 @@ function Vision({ onContactClick, onExploreServices }) {
       <div style={styles.visionHero}>
         <video
           src={HERO3_VIDEO}
+          poster="/hero1-poster.webp"
           style={styles.heroVideo}
           autoPlay
           loop
